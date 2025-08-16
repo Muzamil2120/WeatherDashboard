@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title"><i class="fas fa-cloud-sun"></i> Weather Dashboard</h1>
+        
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Enter city name">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+            <button id="locationBtn"><i class="fas fa-location-dot"></i></button>
+        </div>
+        
+        <!-- Default Cities -->
+        <div class="default-cities">
+            <p>Quick Access:</p>
+            <div class="city-buttons">
+                <button class="city-btn" data-city="Multan">Multan</button>
+                <button class="city-btn" data-city="Lahore">Lahore</button>
+                <button class="city-btn" data-city="Islamabad">Islamabad</button>
+                <button class="city-btn" data-city="Karachi">Karachi</button>
+                <button class="city-btn" data-city="London">London</button>
+                <button class="city-btn" data-city="New York">New York</button>
+            </div>
+        </div>
+        
+        <!-- Weather Display -->
+        <div id="weatherContainer" class="weather-card hidden">
+            <div class="current-weather">
+                <div class="weather-header">
+                    <h2 id="cityName"></h2>
+                    <div class="unit-toggle">
+                        <button id="celsiusBtn" class="active">°C</button>
+                        <button id="fahrenheitBtn">°F</button>
+                    </div>
+                </div>
+                <div class="weather-main">
+                    <img id="weatherIcon" alt="Weather Icon">
+                    <div class="temp-container">
+                        <p id="temperature"></p>
+                        <p id="description"></p>
+                    </div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-temperature-half"></i>
+                        <p>Feels Like: <span id="feelsLike"></span></p>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-droplet"></i>
+                        <p>Humidity: <span id="humidity"></span></p>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i>
+                        <p>Wind: <span id="windSpeed"></span></p>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-gauge"></i>
+                        <p>Pressure: <span id="pressure"></span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="forecast-header">
+                <h3>5-Day Forecast</h3>
+                <button id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+            </div>
+            
+            <div id="forecast" class="forecast-cards"></div>
+            
+            <div class="weather-actions">
+                <button id="favoriteBtn"><i class="far fa-star"></i> Add to Favorites</button>
+                <button id="backBtn"><i class="fas fa-arrow-left"></i> Back to Search</button>
+            </div>
+        </div>
+        
+        <!-- Favorites Section -->
+        <div id="favoritesContainer" class="favorites-section hidden">
+            <h3><i class="fas fa-star"></i> Favorite Cities</h3>
+            <div id="favoritesList" class="favorites-list"></div>
+        </div>
+        
+        <!-- Loading State -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
